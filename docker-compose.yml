@@ -319,6 +319,8 @@ services:
       - PORT=8688
       - TZ=UTC
       - SLSKD_DOWNLOADS_PATH=/slskd-downloads
+      # Trust X-Forwarded-* from the proxy network (Traefik) so DN sees real client IPs and HTTPS
+      - TRUSTED_PROXY_IPS=172.28.0.0/16
     volumes:
       - /mnt/mediaSSD/mediaStack/droppedneedle-config:/app/config
       - /mnt/mediaSSD/mediaStack/droppedneedle-cache:/app/cache
