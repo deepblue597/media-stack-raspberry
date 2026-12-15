@@ -1,0 +1,3 @@
+{
+  "extends": ["github>deepblue597/renovate-config"]
+}
