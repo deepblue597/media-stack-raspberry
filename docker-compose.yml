@@ -127,7 +127,7 @@ services:
   mousehole:
     profiles: ["vpn"]
     container_name: mousehole
-    image: tmmrtn/mousehole:latest
+    image: tmmrtn/mousehole:0.5.0
     depends_on:
       vpn:
         condition: service_healthy
@@ -236,7 +236,7 @@ services:
   navidrome:
     profiles: ["vpn", "no-vpn"]
     container_name: navidrome
-    image: deluan/navidrome:latest
+    image: deluan/navidrome:0.64.2
     user: "1000:1000"
     networks:
       - mynetwork
@@ -302,7 +302,7 @@ services:
   droppedneedle:
     profiles: ["vpn", "no-vpn"]
     container_name: droppedneedle
-    image: droppedneedle/droppedneedle:latest
+    image: droppedneedle/droppedneedle:v3.4.0
     networks:
       - mynetwork
       - proxy
@@ -357,7 +357,7 @@ services:
   slskd:
     profiles: ["vpn"]
     container_name: slskd
-    image: ghcr.io/slskd/slskd:latest
+    image: ghcr.io/slskd/slskd:0.26.2
     user: "1000:1000"
     depends_on:
       vpn:
@@ -428,7 +428,7 @@ services:
 
   jellyseerr:
     profiles: ["vpn", "no-vpn"]
-    image: ghcr.io/seerr-team/seerr:latest
+    image: ghcr.io/seerr-team/seerr:v3.5.2
     container_name: jellyseerr
     init: true
     networks:
