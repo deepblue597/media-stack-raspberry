@@ -203,6 +203,28 @@ services:
  #     - 8989:8989
     restart: unless-stopped
 
+  # Syncs TRaSH Guides quality profiles + custom formats into Sonarr/Radarr (daily).
+  # Config: ./recyclarr/recyclarr.yml  |  needs SONARR_API_KEY + RADARR_API_KEY in .env
+  recyclarr:
+    profiles: ["vpn", "no-vpn"]
+    image: ghcr.io/recyclarr/recyclarr:8.8.1
+    container_name: recyclarr
+    user: 1000:1000
+    networks:
+      - mynetwork
+    environment:
+      - TZ=UTC
+      - CRON_SCHEDULE=@daily
+      - SONARR_API_KEY=${SONARR_API_KEY}
+      - RADARR_API_KEY=${RADARR_API_KEY}
+    volumes:
+      - /mnt/mediaSSD/mediaStack/recyclarr-config:/config
+      - ./recyclarr/recyclarr.yml:/config/recyclarr.yml:ro
+    depends_on:
+      - sonarr
+      - radarr
+    restart: unless-stopped
+
   lidarr:
     profiles: ["vpn", "no-vpn"]
     image: lscr.io/linuxserver/lidarr:nightly
