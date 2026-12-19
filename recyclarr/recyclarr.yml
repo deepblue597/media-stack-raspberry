@@ -1,0 +1,53 @@
+# Recyclarr: syncs TRaSH Guides quality profiles + custom formats into Sonarr/Radarr.
+# Docs: https://recyclarr.dev  |  Guide: https://trash-guides.info
+# API keys come from the stack's .env (SONARR_API_KEY / RADARR_API_KEY).
+#
+# Profiles created (existing profiles like "Any" are left untouched):
+#   Sonarr: "WEB-1080p"            -> default for normal series
+#           "[Anime] Remux-1080p"  -> anime (prefers dual audio / good fansub groups)
+#   Radarr: "HD Bluray + WEB"      -> default for movies (1080p, no remux)
+#           "UHD Bluray + WEB"     -> opt-in 4K HDR for selected movies (no remux)
+
+sonarr:
+  series:
+    base_url: http://sonarr:8989
+    api_key: !env_var SONARR_API_KEY
+
+    quality_definition:
+      type: series
+
+    quality_profiles:
+      - trash_id: 72dae194fc92bf828f32cde7744e51a1  # WEB-1080p
+        reset_unmatched_scores:
+          enabled: true
+      - trash_id: 20e0fc959f1f1704bed501f23bdae76f  # [Anime] Remux-1080p
+        reset_unmatched_scores:
+          enabled: true
+
+    custom_format_groups:
+      add:
+        - trash_id: 158188097a58d7687dee647e04af0da3  # [Optional] Golden Rule HD (no x265 for HD)
+        - trash_id: 85fae4a2294965b75710ef2989c850eb  # [Streaming Services] HD/UHD boost
+        - trash_id: 59c3af66780d08332fdc64e68297098f  # [Unwanted] Unwanted Formats
+
+radarr:
+  movies:
+    base_url: http://radarr:7878/radarr
+    api_key: !env_var RADARR_API_KEY
+
+    quality_definition:
+      type: movie
+
+    quality_profiles:
+      - trash_id: d1d67249d3890e49bc12e275d989a7e9  # HD Bluray + WEB
+        reset_unmatched_scores:
+          enabled: true
+      - trash_id: 64fb5f9858489bdac2af690e27c8f42f  # UHD Bluray + WEB
+        reset_unmatched_scores:
+          enabled: true
+
+    custom_format_groups:
+      add:
+        - trash_id: f8bf8eab4617f12dfdbd16303d8da245  # [Optional] Golden Rule HD
+        - trash_id: a3ac6af01d78e4f21fcb75f601ac96df  # [Unwanted] Unwanted Formats
+        - trash_id: 7fc2751eef7e6bdc70b74136e5e35c76  # [HDR Formats] DV (w/o HDR fallback) -> avoid DV-only releases
