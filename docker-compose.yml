@@ -92,7 +92,7 @@ services:
   qbittorrent:
     profiles: ["vpn", "no-vpn"]
     container_name: qbittorrent
-    image: lscr.io/linuxserver/qbittorrent:5.2.4
+    image: lscr.io/linuxserver/qbittorrent:5.3.1
 
     # Unomment below if vpn is enabled
     depends_on: # Uncomment this line if vpn is enabled
