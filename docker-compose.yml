@@ -403,7 +403,7 @@ services:
   prowlarr:
     profiles: ["vpn", "no-vpn"]
     container_name: prowlarr
-    image: linuxserver/prowlarr:2.6.5
+    image: linuxserver/prowlarr:2.7.0
 
     # Uncomment below if vpn is enabled
     depends_on: # Uncomment this line if vpn is enabled
