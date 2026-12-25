@@ -1,3 +1,4 @@
 {
-  "extends": ["github>deepblue597/renovate-config"]
+  "extends": ["github>deepblue597/renovate-config"],
+  "ignorePaths": ["docker-compose-nginx.yml", "docker-compose-traefik.yml"]
 }
